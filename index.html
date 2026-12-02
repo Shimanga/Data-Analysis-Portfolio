@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shimanga Mubitana | Data Analysis Portfolio</title>
-
+<title>Shimanga Mubitana | Quantitative Research Portfolio</title>
 <style>
 /* BASE */
 body {
     margin: 0;
-    font-family: 'Lato', sans-serif;
+    font-family: 'Lato', Arial, sans-serif;
     background: #ECFFDC;
     color: #000;
+    line-height: 1.5;
 }
 
 /* HEADER */
@@ -35,27 +35,7 @@ body {
     font-size: 1.1em;
 }
 
-/* ABOUT */
-#about {
-    padding: 40px 20px;
-    max-width: 900px;
-    margin: auto;
-}
-
-#about h2 {
-    text-align: center;
-    font-size: 1.9em;
-    font-weight: 500;
-    color: #0b3d02;
-}
-
-#about p {
-    text-align: center;
-    max-width: 700px;
-    margin: 10px auto 0;
-}
-
-/* PROJECTS */
+/* GENERAL SECTIONS */
 section {
     padding: 40px 20px;
     max-width: 1100px;
@@ -67,77 +47,101 @@ h2.section-title {
     font-size: 1.9em;
     font-weight: 500;
     color: #0b3d02;
-    margin-bottom: 40px;
+    margin: 0 0 30px;
 }
 
-.projects-container {
-    display: flex;
-    flex-wrap: wrap;
+/* ABOUT */
+#about {
+    max-width: 900px;
+}
+
+#about p {
+    text-align: center;
+    max-width: 700px;
+    margin: 10px auto 0;
+}
+
+/* PROJECT CARDS: grid on desktop, one column on mobile */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 25px;
-    justify-content: center;
+    align-items: start;
 }
 
-.project-block {
+.project-card {
     background: #f7f9f5;
     padding: 25px;
-    max-width: 320px;
     border-radius: 10px;
     border: 1px solid #e0e0e0;
     transition: 0.3s;
 }
 
-.project-block:hover {
+.project-card:hover {
     transform: translateY(-5px);
 }
 
-.project-number {
-    font-size: 32px;
-    font-weight: bold;
-    color: #d4a017;
-    margin-bottom: 8px;
+.project-card h3 {
+    margin: 0 0 12px;
+    font-size: 1.25em;
+    color: #0b3d02;
 }
 
-.project-img {
-    width: 100%;
-    height: 170px;
-    object-fit: cover;
-    border-radius: 6px;
-    margin: 10px 0;
+.project-card h4 {
+    margin: 18px 0 8px;
+    font-size: 1em;
+    color: #0b3d02;
 }
 
-.project-block a {
+.project-card p {
+    margin: 12px 0 0;
+}
+
+/* TAGS */
+.tags {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tags li {
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.9em;
+}
+
+.tag-category {
     display: inline-block;
-    margin-top: 10px;
+    background: #d9f5dc;
+    color: #0a7a2f;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.9em;
+    font-weight: 600;
+}
+
+.tags.skills li {
+    background: #dbeafe;
+    color: #0b4a9e;
+}
+
+.tags.tools li {
+    background: #e6e6e6;
+    color: #222;
+}
+
+/* LINK BUTTON */
+.project-card a.project-link {
+    display: inline-block;
+    margin-top: 20px;
     background: #0b3d02;
     color: #fff;
     padding: 8px 14px;
     border-radius: 5px;
     text-decoration: none;
-}
-
-/* SKILLS */
-.skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 25px;
-}
-
-.skill-card {
-    background: #f7f9f5;
-    padding: 25px;
-    border-radius: 10px;
-    border: 1px solid #e0e0e0;
-    text-align: center;
-}
-
-.skill-card ul {
-    list-style: none;
-    padding: 0;
-    margin: 10px 0 0;
-}
-
-.skill-card li {
-    margin: 6px 0;
 }
 
 /* CONTACT */
@@ -164,173 +168,128 @@ footer {
 }
 </style>
 </head>
-
 <body>
 
 <!-- HEADER -->
 <header class="main-header">
-    <p class="header-subtitle">Data Analysis Portfolio</p>
+    <p class="header-subtitle">Quantitative Research Portfolio</p>
     <h1>Shimanga Mubitana</h1>
-    <p class="header-subtitle">
-        Agricultural data analysis using Excel, SQL, and Python.
-    </p>
+    <p class="header-subtitle">Optimisation and decision-making under uncertainty, applied to production, markets and resource planning</p>
 </header>
 
 <!-- ABOUT -->
 <section id="about">
-    <h2>About This Portfolio</h2>
+    <h2 class="section-title">About This Portfolio</h2>
     <p>
-        This portfolio presents data analysis projects using real agricultural and economic datasets.
-        Each project focuses on a practical analytical question, from preparing and exploring data
-        to identifying patterns, relationships, and insights that can support decision-making.
+        My research focuses on mathematical modelling, optimisation 
+        and quantitative decision-making under uncertainty. I apply 
+        mathematical modelling, statistical methods, simulation and 
+        optimisation to complex operational and resource-allocation 
+        problems across agriculture, retail, logistics and supply 
+        chain systems.
+    </p>
+    <p>
+        My work examines how quantitative methods can support 
+        production planning, resource allocation, market decisions 
+        and operational efficiency. This portfolio brings together 
+        applied research and modelling projects across these areas.
     </p>
 </section>
 
-<!-- EXCEL -->
-<section id="excel-analysis">
-    <h2 class="section-title">Excel Data Analysis</h2>
+<!-- PROJECTS -->
+<section id="projects">
+    <h2 class="section-title">Research &amp; Projects</h2>
 
-    <div class="projects-container">
+    <div class="projects-grid">
 
-        <div class="project-block">
-            <div class="project-number">01</div>
+        <!-- PROJECT 1 -->
+        <div class="project-card">
+            <h3>Beyond Rainfall Totals: Excess Moisture, Planting Window Shifts, and Provincial Yield Differences in Zambian Maize Systems</h3>
+            <span class="tag-category">Climate &amp; Production Risk</span>
+            <p>Panel regression with SPI drought indexing shows that total seasonal rainfall explains very little of maize yield variation across Zambia’s provinces. Excess moisture, not drought, is the larger constraint in most provinces.</p>
 
-            <h3>Agricultural Performance Analysis</h3>
-
-            <img src="excel-project.jpg" class="project-img">
-
-            <p>
-                Analysis of agricultural performance data to identify trends,
-                relationships, and differences across key production and financial indicators.
-            </p>
-
-            <a href="#">View Analysis</a>
-        </div>
-
-    </div>
-</section>
-
-<!-- SQL -->
-<section id="sql-analysis">
-    <h2 class="section-title">SQL Data Analysis</h2>
-
-    <div class="projects-container">
-
-        <div class="project-block">
-            <div class="project-number">02</div>
-
-            <h3>Agricultural Market Data Analysis</h3>
-
-            <img src="sql-project.jpg" class="project-img">
-
-            <p>
-                Analysis of structured agricultural market data using SQL
-                to examine prices, volumes, markets, and changes over time.
-            </p>
-
-            <a href="#">View Analysis</a>
-        </div>
-
-    </div>
-</section>
-
-<!-- PYTHON -->
-<section id="python-analysis">
-    <h2 class="section-title">Python Data Analysis</h2>
-
-    <div class="projects-container">
-
-        <div class="project-block">
-            <div class="project-number">03</div>
-
-            <h3>Agricultural Data Analysis with Python</h3>
-
-            <img src="python-project.jpg" class="project-img">
-
-            <p>
-                A larger analytical project using Python for data cleaning,
-                exploratory analysis, statistical analysis, visualisation,
-                modelling, and forecasting.
-            </p>
-
-            <a href="#">View Analysis</a>
-        </div>
-
-    </div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills">
-
-    <h2 class="section-title">Analytical Skills</h2>
-
-    <div class="skills-grid">
-
-        <div class="skill-card">
-            <h4>Data Analysis</h4>
-            <ul>
-                <li>Data Cleaning</li>
-                <li>Data Preparation</li>
-                <li>Exploratory Data Analysis</li>
-                <li>Trend Analysis</li>
-                <li>Data Interpretation</li>
-            </ul>
-        </div>
-
-        <div class="skill-card">
-            <h4>Statistical Analysis</h4>
-            <ul>
-                <li>Descriptive Statistics</li>
-                <li>Correlation Analysis</li>
-                <li>Regression Analysis</li>
+            <h4>Skills</h4>
+            <ul class="tags skills">
+                <li>Panel Data Regression</li>
+                <li>Fixed Effects</li>
+                <li>Robust Standard Errors</li>
+                <li>Drought Indexing (SPI)</li>
                 <li>Hypothesis Testing</li>
-                <li>Time Series Analysis</li>
             </ul>
-        </div>
 
-        <div class="skill-card">
-            <h4>Programming & Tools</h4>
-            <ul>
+            <h4>Tools</h4>
+            <ul class="tags tools">
                 <li>Python</li>
-                <li>SQL</li>
-                <li>Excel</li>
                 <li>Pandas</li>
-                <li>NumPy</li>
+                <li>Statsmodels</li>
+                <li>Matplotlib</li>
+                <li>Seaborn</li>
+                <li>SQL</li>
             </ul>
+
+            <a class="project-link" href="https://doi.org/10.5281/zenodo.22809482">View Paper</a>
         </div>
 
-        <div class="skill-card">
-            <h4>Modelling & Forecasting</h4>
-            <ul>
-                <li>Predictive Modelling</li>
-                <li>Time Series Forecasting</li>
-                <li>Machine Learning</li>
-                <li>Scenario Analysis</li>
-                <li>Model Evaluation</li>
+        <!-- PROJECT 2 -->
+        <div class="project-card">
+            <h3>Zambia Soya Bean Export Analysis 2021–2022</h3>
+            <span class="tag-category">Commodity Markets &amp; Economics</span>
+            <p>This study analyses Zambia’s soya bean export performance, comparing export destinations, prices and local market returns to assess feasibility and profitability for farmers and agribusinesses.</p>
+
+            <h4>Skills</h4>
+            <ul class="tags skills">
+                <li>Market Analysis</li>
+                <li>Price and Trend Analysis</li>
+                <li>Feasibility and Profitability Analysis</li>
+                <li>Data Cleaning</li>
             </ul>
+
+            <h4>Tools</h4>
+            <ul class="tags tools">
+                <li>Python</li>
+                <li>Pandas</li>
+                <li>Excel</li>
+            </ul>
+
+            <a class="project-link" href="https://github.com/Shimanga/Zambia-Soya-Beans-Export-Pulse">View Analysis</a>
         </div>
+
+        <!--
+        TEMPLATE FOR A NEW PROJECT
+        Copy everything between the two lines below, paste it above this comment, then fill it in.
+        Category options: Optimisation &amp; Decision Models, Climate &amp; Production Risk, Commodity Markets &amp; Economics
+
+        <div class="project-card">
+            <h3>Project title</h3>
+            <span class="tag-category">Category</span>
+            <p>Two sentences on the problem, the method and the result.</p>
+
+            <h4>Skills</h4>
+            <ul class="tags skills">
+                <li>Skill one</li>
+                <li>Skill two</li>
+            </ul>
+
+            <h4>Tools</h4>
+            <ul class="tags tools">
+                <li>Python</li>
+                <li>Another tool</li>
+            </ul>
+
+            <a class="project-link" href="PASTE-LINK-HERE">View on GitHub</a>
+        </div>
+        -->
 
     </div>
-
 </section>
 
 <!-- CONTACT -->
 <section class="contact">
-
     <h3>Contact</h3>
-
-    <p>
-        For analytical projects, research collaborations, or other opportunities:
-    </p>
-
-    <p>📧 shimanga@agricultureinzambia.com</p>
-
-    <p>
-        <a href="https://www.linkedin.com/in/shimanga-mubitana">
-            LinkedIn
-        </a>
-    </p>
-
+    <p>For inquiries about methodology, findings, or potential collaboration:</p>
+    <p>📞 +260961743210</p>
+    <p>📧 shimangam@yahoo.co.uk</p>
+    <p>🔗 <a href="https://www.linkedin.com/in/shimanga-mubitana">LinkedIn</a> | <a href="https://github.com/Shimanga">GitHub</a> | <a href="https://orcid.org/0009-0006-7013-521X">ORCID</a></p>
 </section>
 
 <footer>
