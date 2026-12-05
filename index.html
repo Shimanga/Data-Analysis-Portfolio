@@ -2,357 +2,125 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shimanga Mubitana | Agricultural Quantitative Research Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shimanga Mubitana | Operations Research and Decision Analytics</title>
 <style>
-/* BASE */
-body {
-    margin: 0;
-    font-family: 'Lato', Arial, sans-serif;
-    background: #ECFFDC;
-    color: #000;
-    line-height: 1.5;
-}
-
-/* HEADER */
-.main-header {
-    background-color: #0b3d02;
-    text-align: center;
-    padding: 40px 20px;
-}
-
-.main-header h1 {
-    color: #d4a017;
-    margin: 0;
-    font-size: 2.5em;
-    font-weight: bold;
-}
-
-.header-subtitle {
-    color: #ffffff;
-    margin-top: 5px;
-    margin-bottom: 5px;
-    font-size: 1.1em;
-}
-
-/* GENERAL SECTIONS */
-section {
-    padding: 40px 20px;
-    max-width: 1100px;
-    margin: auto;
-}
-
-h2.section-title {
-    text-align: center;
-    font-size: 1.9em;
-    font-weight: 500;
-    color: #0b3d02;
-    margin: 0 0 30px;
-}
-
-/* ABOUT */
-#about {
-    max-width: 900px;
-}
-
-#about p {
-    text-align: center;
-    max-width: 700px;
-    margin: 10px auto 0;
-}
-
-/* PROJECT CARDS: grid on desktop, one column on mobile */
-.projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 25px;
-    align-items: start;
-}
-
-.project-card {
-    background: #f7f9f5;
-    padding: 25px;
-    border-radius: 10px;
-    border: 1px solid #e0e0e0;
-    transition: 0.3s;
-}
-
-.project-card:hover {
-    transform: translateY(-5px);
-}
-
-.project-card h3 {
-    margin: 0 0 12px;
-    font-size: 1.25em;
-    color: #0b3d02;
-}
-
-.project-card h4 {
-    margin: 18px 0 8px;
-    font-size: 1em;
-    color: #0b3d02;
-}
-
-.project-card p {
-    margin: 12px 0 0;
-}
-
-/* TAGS */
-.tags {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.tags li {
-    padding: 5px 12px;
-    border-radius: 999px;
-    font-size: 0.9em;
-}
-
-.tag-category {
-    display: inline-block;
-    background: #d9f5dc;
-    color: #0a7a2f;
-    padding: 5px 12px;
-    border-radius: 999px;
-    font-size: 0.9em;
-    font-weight: 600;
-}
-
-.tags.skills li {
-    background: #dbeafe;
-    color: #0b4a9e;
-}
-
-.tags.tools li {
-    background: #e6e6e6;
-    color: #222;
-}
-
-/* LINK BUTTON */
-.project-card a.project-link {
-    display: inline-block;
-    margin-top: 20px;
-    background: #0b3d02;
-    color: #fff;
-    padding: 8px 14px;
-    border-radius: 5px;
-    text-decoration: none;
-}
-
-/* CONTACT */
-.contact {
-    text-align: center;
-    background: #0b3d02;
-    padding: 30px;
-    border-radius: 10px;
-    color: #FFFFFF;
-}
-
-.contact a {
-    color: #FFFFFF;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-/* FOOTER */
-footer {
-    text-align: center;
-    padding: 25px;
-    background: #0b3d02;
-    color: white;
-}
+:root{--bg:#f4f8ee;--card:#fff;--text:#1a1a1a;--muted:#4a5a45;--green:#0b3d02;--line:#dfe6d8;--chip:#dbeafe;--chipt:#0b4a9e;--chip2:#e6e6e6;--chip2t:#222;--cat:#d9f5dc;--catt:#0a7a2f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a0e;--card:#182515;--text:#ecf2e8;--muted:#a9b8a3;--green:#8fd47f;--line:#2a3b26;--chip:#1c3358;--chipt:#b9d4ff;--chip2:#2c332a;--chip2t:#dde4d9;--cat:#1d3a22;--catt:#8fe3a2;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101a0e;--card:#182515;--text:#ecf2e8;--muted:#a9b8a3;--green:#8fd47f;--line:#2a3b26;--chip:#1c3358;--chipt:#b9d4ff;--chip2:#2c332a;--chip2t:#dde4d9;--cat:#1d3a22;--catt:#8fe3a2;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font-family:'Lato',Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+header{background:#0b3d02;text-align:center;padding:44px 20px}
+header h1{color:#d4a017;margin:0 0 6px;font-size:2.4em}
+header .role{color:#fff;font-size:1.2em;margin:0 0 8px;font-weight:600}
+header .sub{color:#dfe9da;max-width:760px;margin:0 auto 18px}
+.cta a{display:inline-block;margin:4px;padding:8px 16px;border-radius:6px;text-decoration:none;font-weight:600;background:#d4a017;color:#0b3d02}
+.cta a.alt{background:transparent;color:#fff;border:1px solid #fff}
+section{padding:36px 20px;max-width:1100px;margin:auto}
+h2{text-align:center;color:var(--green);font-weight:600;font-size:1.8em;margin:0 0 24px}
+.lead{max-width:780px;margin:0 auto 12px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column}
+.card h3{margin:0 0 10px;font-size:1.15em;color:var(--green)}
+.card h4{margin:16px 0 8px;font-size:.95em;color:var(--green)}
+.card p{margin:10px 0 0}
+.cat{align-self:flex-start;background:var(--cat);color:var(--catt);padding:4px 12px;border-radius:999px;font-size:.85em;font-weight:600}
+.result{border-left:3px solid #d4a017;padding-left:10px;color:var(--muted);font-size:.95em}
+ul.tags{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:7px}
+ul.tags li{padding:4px 11px;border-radius:999px;font-size:.88em;background:var(--chip);color:var(--chipt)}
+ul.tags.tools li{background:var(--chip2);color:var(--chip2t)}
+a.btn{align-self:flex-start;margin-top:auto;background:#0b3d02;color:#fff;padding:8px 14px;border-radius:5px;text-decoration:none}
+.spacer{height:18px}
+.contact{background:#0b3d02;color:#fff;text-align:center;border-radius:10px;padding:28px}
+.contact a{color:#fff;font-weight:bold;text-decoration:none}
+footer{text-align:center;padding:22px;background:#0b3d02;color:#fff}
 </style>
 </head>
 <body>
-
-<!-- HEADER -->
-<header class="main-header">
-    <p class="header-subtitle">Agricultural Quantitative Research Portfolio</p>
-    <h1>Shimanga Mubitana</h1>
-    <p class="header-subtitle">Mathematical modelling, statistical analysis and optimisation in agricultural production, commodity markets and food supply chains</p>
+<header>
+  <h1>Shimanga Mubitana</h1>
+  <p class="role">Operations Research and Decision Analytics</p>
+  <p class="sub">Optimisation, simulation, demand and supply modelling, and predictive analytics for supply chains and commodity markets.</p>
+  <div class="cta"><a href="#projects">View projects</a><a class="alt" href="#contact">Get in touch</a></div>
 </header>
 
-<!-- ABOUT -->
 <section id="about">
-    <h2 class="section-title">About This Portfolio</h2>
-     <p>
-        My research focuses on mathematical modelling, statistical
-        analysis, optimisation and quantitative decision-making
-        under uncertainty in agriculture and food systems. I apply
-        quantitative and computational methods to investigate
-        agricultural production, commodity markets, trade dynamics,
-        food supply chains and climate-related risks.
-    </p>
-    <p>
-        My work examines production variability, agricultural
-        market performance, commodity flows, storage systems and
-        resource allocation. Through statistical modelling,
-        simulation and optimisation, I investigate how quantitative
-        methods can inform agricultural planning, market decisions
-        and the management of food supply systems.
-    </p>
+  <h2>About</h2>
+  <p class="lead">I work through the full analytical cycle: framing the decision with the people who must make it, sourcing and cleaning the data, building and validating the model, testing how far results depend on assumptions, and presenting findings clearly enough for others to act on.</p>
+  <p class="lead">I have worked with agricultural and commodity data for nine years through Agriculture in Zambia, and I am completing an MSc in Financial Engineering at WorldQuant University. My projects cover reserve and inventory modelling, product and capacity optimisation, and statistical modelling of production variability.</p>
 </section>
 
-<!-- PROJECTS -->
 <section id="projects">
-    <h2 class="section-title">Research &amp; Projects</h2>
+  <h2>Selected Projects</h2>
+  <div class="grid">
 
-    <div class="projects-grid">
-
-        <!-- PROJECT 1 -->
-        <div class="project-card">
-            <h3>Beyond Rainfall Totals: Excess Moisture, Planting Window Shifts, and Provincial Yield Differences in Zambian Maize Systems</h3>
-            <span class="tag-category">Climate &amp; Production Risk</span>
-            <p>Panel regression with SPI drought indexing shows that total seasonal rainfall explains very little of maize yield variation across Zambia’s provinces. Excess moisture, not drought, is the larger constraint in most provinces.</p>
-
-            <h4>Skills</h4>
-            <ul class="tags skills">
-                <li>Panel Data Regression</li>
-                <li>Fixed Effects</li>
-                <li>Climate Variability Analysis</li>
-                <li>SPI</li>
-                <li>Yield Modelling</li>
-                <li>Robust Inference</li>
-                <li>Hypothesis Testing</li>
-            </ul>
-
-            <h4>Tools</h4>
-            <ul class="tags tools">
-                <li>Python</li>
-                <li>Pandas</li>
-                <li>Statsmodels</li>
-                <li>Matplotlib</li>
-                <li>Seaborn</li>
-                <li>SQL</li>
-            </ul>
-
-            <a class="project-link" href="https://doi.org/10.5281/zenodo.22809482">View Paper</a>
-        </div>
-
-          <!-- PROJECT 2 -->
-        <div class="project-card">
-            <h3>Zambia Food Reserve Agency (FRA) Maize Procurement and Strategic Stock Modelling</h3>
-            <span class="tag-category">Strategic Grain Reserves & Food Security</span>
-            <p>This study examines Zambia's maize procurement, storage capacity and strategic reserve requirements using historical FRA stock data, national maize production and market supply estimates. It applies quantitative modelling and scenario analysis to assess storage constraints, stock adequacy and the potential role of strategic reserves in reducing food supply shortages under varying supply conditions.</p>
-
-            <h4>Skills</h4>
-            <ul class="tags skills">
-                <li>Inventory Modelling</li>
-                <li>Storage Analysis</li>
-                <li>Supply-Demand Modelling</li>
-                <li>Scenario Analysis</li>
-                <li>Sensitivity Analysis</li>
-                <li>Risk Assessment</li>
-            </ul>
-
-            <h4>Tools</h4>
-            <ul class="tags tools">
-                <li>Python</li>
-                <li>Pandas</li>
-                <li>Excel</li>
-            </ul>
-
-            <a class="project-link" href="https://github.com/Shimanga/Zambia-Soya-Beans-Export-Pulse">View Analysis</a>
-        </div>
-        
-        <!-- PROJECT 3 -->
-        <div class="project-card">
-            <h3>Zambia Soya Bean Export Analysis 2021–2022</h3>
-            <span class="tag-category">Commodity Markets &amp; Economics</span>
-            <p>This study analyses Zambia’s soya bean export performance, comparing export destinations, prices and local market returns to assess feasibility and profitability for farmers and agribusinesses.</p>
-
-            <h4>Skills</h4>
-            <ul class="tags skills">
-                <li>Trade Analysis</li>
-                <li>Commodity Market Analysis</li>
-                <li>Price and Trend Analysis</li>
-                <li>Export Performance</li>
-                <li>Feasibility and Profitability Analysis</li>
-                <li>Data Cleaning</li>
-            </ul>
-
-            <h4>Tools</h4>
-            <ul class="tags tools">
-                <li>Python</li>
-                <li>Pandas</li>
-                <li>Excel</li>
-            </ul>
-
-            <a class="project-link" href="https://github.com/Shimanga/Zambia-Soya-Beans-Export-Pulse">View Analysis</a>
-        </div>
-
-           <!-- PROJECT 4 -->
-        <div class="project-card">
-            <h3>Retail Product Portfolio and Production Optimisation</h3>
-            <span class="tag-category">Food Supply Chains & Optimisation</span>
-            <p>This study applies mathematical optimisation to retail food operations using French bakery transaction data. It develops integer and linear programming models to optimise product assortment and daily production allocation under limited capacity, evaluating how different decisions affect revenue and customer demand served.</p>
-
-            <h4>Skills</h4>
-            <ul class="tags skills">
-                <li>Integer Programming</li>
-                <li>Linear Programming</li>
-                <li>Product Assortment Optimisation</li>
-                <li>Production Allocation</li>
-                <li>Capacity Planning</li>
-                <li>Operations Research</li>
-            </ul>
-
-            <h4>Tools</h4>
-            <ul class="tags tools">
-                <li>Python</li>
-                <li>Pandas</li>
-                <li>Excel</li>
-            </ul>
-
-            <a class="project-link" href="https://github.com/Shimanga/Zambia-Soya-Beans-Export-Pulse">View Analysis</a>
-        </div>
-
-        <!--
-        TEMPLATE FOR A NEW PROJECT
-        Copy everything between the two lines below, paste it above this comment, then fill it in.
-        Category options: Optimisation &amp; Decision Models, Climate &amp; Production Risk, Commodity Markets &amp; Economics
-
-        <div class="project-card">
-            <h3>Project title</h3>
-            <span class="tag-category">Category</span>
-            <p>Two sentences on the problem, the method and the result.</p>
-
-            <h4>Skills</h4>
-            <ul class="tags skills">
-                <li>Skill one</li>
-                <li>Skill two</li>
-            </ul>
-
-            <h4>Tools</h4>
-            <ul class="tags tools">
-                <li>Python</li>
-                <li>Another tool</li>
-            </ul>
-
-            <a class="project-link" href="PASTE-LINK-HERE">View on GitHub</a>
-        </div>
-        -->
-
+    <div class="card">
+      <h3>How Large Should Zambia's Strategic Maize Reserve Be? Reliability Targets, Harvest Risk and Supply Outside the Food Reserve Agency</h3>
+      <span class="cat">Inventory, Simulation and Supply Chain Analytics</span>
+      <p>A stochastic simulation model that estimates the maize reserve needed to keep the annual probability of an unmet national requirement below a chosen threshold. It combines production variability, import delays, FRA storage capacity and estimated maize availability outside FRA, using Zambian data from 2009 to 2026.</p>
+      <p class="result">Under the base assumption, a 10 percent shortage threshold needs a 250,000 tonne reserve and a 5 percent threshold needs 1.85 million tonnes. The result is sensitive to supply outside FRA and to a single severe drought in the record.</p>
+      <p class="result">A fixed 500,000 tonne reserve costs K0.53 billion a year on average, against K2.49 billion for an FRA-like price-support policy, with similar simulated shortage probabilities (6.9 and 6.6 percent).</p>
+      <h4>Methods</h4>
+      <ul class="tags"><li>Stochastic Simulation</li><li>Reliability Targets</li><li>Inventory Modelling</li><li>Supply-Demand Modelling</li><li>Scenario Analysis</li><li>Sensitivity Analysis</li><li>Policy Cost Comparison</li><li>Risk Assessment</li></ul>
+      <h4>Tools</h4>
+      <ul class="tags tools"><li>Python</li><li>Pandas</li><li>Excel</li></ul>
+      <div class="spacer"></div>
+      <!-- TODO: replace # with the FRA reserve paper link -->
+      <a class="btn" href="#">View Paper</a>
     </div>
+
+    <div class="card">
+      <h3>Retail Product Portfolio and Production Optimisation</h3>
+      <span class="cat">Optimisation and Operations Research</span>
+      <p>Integer and linear programming models for product assortment and daily production allocation under limited capacity, built on French bakery transaction data.</p>
+      <p class="result">Evaluates how each decision affects revenue and the share of customer demand served.</p>
+      <h4>Methods</h4>
+      <ul class="tags"><li>Integer Programming</li><li>Linear Programming</li><li>Assortment Optimisation</li><li>Production Allocation</li><li>Capacity Planning</li><li>Operations Research</li></ul>
+      <h4>Tools</h4>
+      <ul class="tags tools"><li>Python</li><li>Pandas</li><li>Excel</li></ul>
+      <div class="spacer"></div>
+      <!-- TODO: replace # with the bakery optimisation repository link -->
+      <a class="btn" href="#">View Analysis</a>
+    </div>
+
+    <div class="card">
+      <h3>Beyond Rainfall Totals: Excess Moisture, Planting Window Shifts, and Provincial Yield Differences in Zambian Maize Systems</h3>
+      <span class="cat">Predictive and Statistical Modelling</span>
+      <p>Panel regression with SPI drought indexing across Zambia's provinces.</p>
+      <p class="result">Total seasonal rainfall explains very little of yield variation. Excess moisture, not drought, is the larger constraint in most provinces.</p>
+      <h4>Methods</h4>
+      <ul class="tags"><li>Panel Data Regression</li><li>Fixed Effects</li><li>SPI</li><li>Yield Modelling</li><li>Robust Inference</li><li>Hypothesis Testing</li></ul>
+      <h4>Tools</h4>
+      <ul class="tags tools"><li>Python</li><li>Pandas</li><li>Statsmodels</li><li>Matplotlib</li><li>Seaborn</li><li>SQL</li></ul>
+      <div class="spacer"></div>
+      <a class="btn" href="https://doi.org/10.5281/zenodo.22809482">View Paper</a>
+    </div>
+
+    <div class="card">
+      <h3>Zambia Soya Bean Export Analysis 2021–2022</h3>
+      <span class="cat">Commodity Markets and Price Analysis</span>
+      <p>Comparison of export destinations, prices and local market returns to assess feasibility and profitability for farmers and agribusinesses.</p>
+      <h4>Methods</h4>
+      <ul class="tags"><li>Price and Trend Analysis</li><li>Export Performance</li><li>Profitability Analysis</li><li>Data Cleaning</li></ul>
+      <h4>Tools</h4>
+      <ul class="tags tools"><li>Python</li><li>Pandas</li><li>Excel</li></ul>
+      <div class="spacer"></div>
+      <a class="btn" href="https://github.com/Shimanga/Zambia-Soya-Beans-Export-Pulse">View Analysis</a>
+    </div>
+
+  </div>
 </section>
 
-<!-- CONTACT -->
-<section class="contact">
-    <h3>Contact</h3>
-    <p>For inquiries about methodology, findings, or potential collaboration:</p>
-    <p>📞 +260961743210</p>
-    <p>📧 shimangam@yahoo.co.uk</p>
-    <p>🔗 <a href="https://www.linkedin.com/in/shimanga-mubitana">LinkedIn</a> | <a href="https://github.com/Shimanga">GitHub</a> | <a href="https://orcid.org/0009-0006-7013-521X">ORCID</a></p>
+<section id="contact" class="contact">
+  <h3>Contact</h3>
+  <p>Open to roles in operations research, supply chain analytics, optimisation, forecasting and predictive analytics.</p>
+  <p>📞 +260961743210</p>
+  <p>📧 shimangam@yahoo.co.uk</p>
+  <p>🔗 <a href="https://www.linkedin.com/in/shimanga-mubitana">LinkedIn</a> | <a href="https://github.com/Shimanga">GitHub</a> | <a href="https://orcid.org/0009-0006-7013-521X">ORCID</a></p>
 </section>
 
-<footer>
-    © 2026 Shimanga Mubitana
-</footer>
-
+<footer>© 2026 Shimanga Mubitana</footer>
 </body>
 </html>
